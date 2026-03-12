@@ -1,276 +1,5 @@
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  AlertTriangle,
-  ArrowRight,
-  Battery,
-  CheckCircle2,
-  Clock,
-  TrendingUp,
-  Users,
-  Wifi,
-} from "lucide-react";
-
-/* ------------------------------------------------------------------ */
-/* Mock UI Cards                                                        */
-/* ------------------------------------------------------------------ */
-
-function MobileCard() {
-  return (
-    <Card className="mock-card w-48 shadow-xl border-border/60 bg-card">
-      <CardHeader className="pb-1 pt-3 px-3">
-        <div className="flex items-center justify-between text-[10px] text-muted-foreground">
-          <span>9:41</span>
-          <div className="flex items-center gap-1">
-            <Wifi size={10} />
-            <Battery size={10} />
-          </div>
-        </div>
-        <p className="text-[11px] text-muted-foreground mt-1">Welcome back,</p>
-        <CardTitle className="text-sm font-bold text-foreground">
-          Sarah K.
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="px-3 pb-3">
-        <div className="rounded-lg bg-primary/10 px-3 py-2 flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-          <span className="text-xs font-semibold text-primary">Clocked In</span>
-        </div>
-        <div className="mt-2 space-y-1">
-          <div className="flex justify-between text-[10px]">
-            <span className="text-muted-foreground">Shift start</span>
-            <span className="font-medium">9:00 AM</span>
-          </div>
-          <div className="flex justify-between text-[10px]">
-            <span className="text-muted-foreground">Duration</span>
-            <span className="font-medium">3h 41m</span>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
-  );
-}
-
-const timesheetRows = [
-  {
-    id: "alex",
-    name: "Alex Turner",
-    hours: "40h",
-    status: "Approved",
-    color: "bg-green-500",
-  },
-  {
-    id: "maya",
-    name: "Maya Patel",
-    hours: "38h",
-    status: "Pending",
-    color: "bg-yellow-400",
-  },
-  {
-    id: "jordan",
-    name: "Jordan Smith",
-    hours: "44h",
-    status: "Risk",
-    color: "bg-red-400",
-  },
-  {
-    id: "casey",
-    name: "Casey Liu",
-    hours: "36h",
-    status: "Approved",
-    color: "bg-green-500",
-  },
-];
-
-function TimesheetCard() {
-  return (
-    <Card className="mock-card w-72 shadow-xl border-border/60 bg-card">
-      <CardHeader className="pb-2 pt-3 px-4">
-        <div className="flex items-center justify-between">
-          <CardTitle className="text-sm font-semibold">
-            Timesheet Approvals
-          </CardTitle>
-          <Badge variant="secondary" className="text-[10px]">
-            Week 11
-          </Badge>
-        </div>
-      </CardHeader>
-      <CardContent className="px-4 pb-3">
-        <div className="space-y-2">
-          {timesheetRows.map((row) => (
-            <div key={row.id} className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Avatar className="h-6 w-6 text-[10px]">
-                  <AvatarFallback className="text-[9px] bg-primary/10 text-primary">
-                    {row.name
-                      .split(" ")
-                      .map((n) => n[0])
-                      .join("")}
-                  </AvatarFallback>
-                </Avatar>
-                <span className="text-xs font-medium">{row.name}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] text-muted-foreground">
-                  {row.hours}
-                </span>
-                <div className={`w-2 h-2 rounded-full ${row.color}`} />
-                <span className="text-[10px] font-medium">{row.status}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="mt-3 pt-2 border-t border-border flex items-center justify-between">
-          <span className="text-[10px] text-muted-foreground">
-            Coverage verified
-          </span>
-          <CheckCircle2 size={12} className="text-green-500" />
-        </div>
-      </CardContent>
-    </Card>
-  );
-}
-
-const employees = [
-  { id: "emma", name: "Emma R.", status: "Active", dot: "bg-green-500" },
-  { id: "liam", name: "Liam C.", status: "Leave", dot: "bg-amber-400" },
-  { id: "zara", name: "Zara N.", status: "Active", dot: "bg-green-500" },
-  { id: "omar", name: "Omar B.", status: "Remote", dot: "bg-blue-400" },
-];
-
-function EmployeeActivityCard() {
-  return (
-    <Card className="mock-card w-52 shadow-xl border-border/60 bg-card">
-      <CardHeader className="pb-2 pt-3 px-3">
-        <div className="flex items-center gap-2">
-          <Users size={12} className="text-primary" />
-          <CardTitle className="text-xs font-semibold">
-            Employee Activity
-          </CardTitle>
-        </div>
-      </CardHeader>
-      <CardContent className="px-3 pb-3 space-y-2">
-        {employees.map((emp) => (
-          <div key={emp.id} className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Avatar className="h-5 w-5">
-                <AvatarFallback className="text-[8px] bg-accent text-accent-foreground">
-                  {emp.name
-                    .split(" ")
-                    .map((n) => n[0])
-                    .join("")}
-                </AvatarFallback>
-              </Avatar>
-              <span className="text-[10px] font-medium">{emp.name}</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <div className={`w-1.5 h-1.5 rounded-full ${emp.dot}`} />
-              <span className="text-[9px] text-muted-foreground">
-                {emp.status}
-              </span>
-            </div>
-          </div>
-        ))}
-      </CardContent>
-    </Card>
-  );
-}
-
-const bars = [
-  { day: "M", height: 60 },
-  { day: "Tu", height: 85 },
-  { day: "W", height: 70 },
-  { day: "Th", height: 90 },
-  { day: "F", height: 55 },
-];
-
-function LookAheadCard() {
-  return (
-    <Card className="mock-card w-44 shadow-xl border-border/60 bg-card">
-      <CardHeader className="pb-1 pt-3 px-3">
-        <div className="flex items-center gap-2">
-          <TrendingUp size={11} className="text-primary" />
-          <CardTitle className="text-xs font-semibold">Look Ahead</CardTitle>
-        </div>
-        <p className="text-[9px] text-muted-foreground">Next 5 days coverage</p>
-      </CardHeader>
-      <CardContent className="px-3 pb-3">
-        <div className="flex items-end gap-1 h-14">
-          {bars.map((b) => (
-            <div
-              key={b.day}
-              className="flex flex-col items-center gap-0.5 flex-1"
-            >
-              <div
-                className="w-full rounded-sm bg-primary/80"
-                style={{ height: `${b.height}%` }}
-              />
-              <span className="text-[8px] text-muted-foreground">{b.day}</span>
-            </div>
-          ))}
-        </div>
-      </CardContent>
-    </Card>
-  );
-}
-
-function AlertCardsStack() {
-  return (
-    <div className="flex flex-col gap-2">
-      <Card className="mock-card w-52 shadow-xl border-border/60 bg-card">
-        <CardContent className="px-3 py-2 flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
-            <AlertTriangle size={14} className="text-red-500" />
-          </div>
-          <div>
-            <p className="text-[10px] text-muted-foreground">Risk Score</p>
-            <p className="text-sm font-bold text-red-500">85%</p>
-          </div>
-          <div className="ml-auto">
-            <div className="w-10 h-1.5 bg-border rounded-full overflow-hidden">
-              <div
-                className="h-full bg-red-400 rounded-full"
-                style={{ width: "85%" }}
-              />
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      <Card className="mock-card w-52 shadow-xl border-border/60 bg-card">
-        <CardContent className="px-3 py-2 flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0">
-            <Clock size={14} className="text-amber-500" />
-          </div>
-          <div>
-            <p className="text-[10px] text-muted-foreground font-medium">
-              Employee on Leave
-            </p>
-            <p className="text-[10px] text-amber-600">Tomorrow · 2 affected</p>
-          </div>
-        </CardContent>
-      </Card>
-
-      <Card className="mock-card w-52 shadow-xl border-border/60 bg-card">
-        <CardContent className="px-3 py-2 flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
-            <AlertTriangle size={14} className="text-red-400" />
-          </div>
-          <div>
-            <p className="text-[10px] text-muted-foreground font-medium">
-              Overtime Exceeded
-            </p>
-            <p className="text-[10px] text-red-500">
-              Jordan S. · +4h over limit
-            </p>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
-  );
-}
+import { ArrowRight, Clock } from "lucide-react";
 
 /* ------------------------------------------------------------------ */
 /* Hero Section                                                         */
@@ -389,42 +118,75 @@ export default function HeroSection() {
             </p>
           </div>
 
-          {/* Right: floating cards cluster */}
-          <div className="relative h-[520px] hidden lg:block">
-            <div className="float-card-1 absolute top-12 left-8">
-              <TimesheetCard />
-            </div>
-            <div className="float-card-2 absolute top-0 right-0">
-              <EmployeeActivityCard />
-            </div>
-            <div className="float-card-3 absolute bottom-28 left-0">
-              <LookAheadCard />
-            </div>
-            <div className="float-card-4 absolute bottom-0 right-0">
-              <AlertCardsStack />
-            </div>
-            <div className="float-card-5 absolute bottom-8 left-28">
-              <MobileCard />
+          {/* Right: product screenshot */}
+          <div className="hidden lg:flex items-center justify-center">
+            <div className="float-card-1 relative w-full max-w-[580px]">
+              {/* Browser chrome frame */}
+              <div
+                className="rounded-2xl overflow-hidden"
+                style={{
+                  boxShadow:
+                    "0 32px 80px -12px oklch(0.15 0.05 220 / 0.35), 0 8px 24px -4px oklch(0.15 0.05 220 / 0.18)",
+                  border: "1px solid oklch(0.75 0.04 220 / 0.18)",
+                }}
+              >
+                {/* Fake browser bar */}
+                <div className="flex items-center gap-2 px-4 py-3 bg-muted/80 backdrop-blur-sm border-b border-border/50">
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-3 h-3 rounded-full bg-red-400/80" />
+                    <div className="w-3 h-3 rounded-full bg-yellow-400/80" />
+                    <div className="w-3 h-3 rounded-full bg-green-400/80" />
+                  </div>
+                  <div className="flex-1 mx-4">
+                    <div className="bg-background/60 rounded-md px-3 py-1 text-[10px] text-muted-foreground text-center">
+                      app.arctime.io/dashboard
+                    </div>
+                  </div>
+                </div>
+                {/* Screenshot */}
+                <div className="bg-background">
+                  <img
+                    src="/assets/uploads/image-1.png"
+                    alt="ArcTime dashboard screenshot"
+                    className="w-full h-auto block"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Mobile cards */}
-        <div className="lg:hidden mt-12 flex flex-wrap gap-4 justify-center">
-          <div className="float-card-1">
-            <TimesheetCard />
-          </div>
-          <div className="float-card-2">
-            <EmployeeActivityCard />
-          </div>
-          <div className="float-card-3">
-            <LookAheadCard />
-          </div>
-          <div className="float-card-4">
-            <AlertCardsStack />
-          </div>
-          <div className="float-card-5">
-            <MobileCard />
+        {/* Mobile screenshot */}
+        <div className="lg:hidden mt-12">
+          <div className="float-card-1 relative w-full max-w-lg mx-auto">
+            <div
+              className="rounded-2xl overflow-hidden"
+              style={{
+                boxShadow:
+                  "0 24px 60px -8px oklch(0.15 0.05 220 / 0.30), 0 6px 18px -3px oklch(0.15 0.05 220 / 0.15)",
+                border: "1px solid oklch(0.75 0.04 220 / 0.18)",
+              }}
+            >
+              <div className="flex items-center gap-2 px-4 py-3 bg-muted/80 backdrop-blur-sm border-b border-border/50">
+                <div className="flex items-center gap-1.5">
+                  <div className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-yellow-400/80" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-green-400/80" />
+                </div>
+                <div className="flex-1 mx-3">
+                  <div className="bg-background/60 rounded-md px-3 py-1 text-[10px] text-muted-foreground text-center">
+                    app.arctime.io/dashboard
+                  </div>
+                </div>
+              </div>
+              <div className="bg-background">
+                <img
+                  src="/assets/uploads/image-1.png"
+                  alt="ArcTime dashboard screenshot"
+                  className="w-full h-auto block"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>
